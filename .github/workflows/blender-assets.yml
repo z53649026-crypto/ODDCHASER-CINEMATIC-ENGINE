@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Blender
         run: |
-          sudo snap install blender --classic; sudo apt-get install -y libegl1 libgl1
+          sudo apt-get update -y; sudo apt-get install -y libegl1 libgl1 || true; sudo snap install blender --classic
           blender --version
       - name: Build assets headless
         run: |

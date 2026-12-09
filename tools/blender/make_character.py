@@ -87,38 +87,41 @@ def hair_parts():
     return h
 hair_meshes = hair_parts()
 # ---- face: eyes, brows, mouth as their own meshes so shape keys drive expressions
-FY = -0.158  # face-plane y on the head front (-y is forward in Blender)
+FY = -0.160  # head front surface is y = -0.165; features sit just proud of it
+def bar(nm, loc, size, m, cuts=14):
+    """Thin subdivided bar (so shape keys can bend it into smiles / frowns / brow tilts)."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > size[0] * 0.5], cuts=cuts, use_grid_fill=True)
+    me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(nm, me); bpy.context.collection.objects.link(o); o.location = loc; o.data.materials.append(m)
+    bpy.context.view_layer.objects.active = o; smooth(o); return o
 def eye(sd, sx):
-    e = sphere(f'Eye.{sd}', (sx * 0.065, FY, HEAD_Z + 0.115), (0.034, 0.012, 0.042), WHITE, 20)
-    p = sphere(f'Pupil.{sd}', (sx * 0.065, FY - 0.009, HEAD_Z + 0.115), (0.015, 0.006, 0.02), mat('pupil', '#101014'), 12)
+    e = sphere(f'Eye.{sd}', (sx * 0.065, FY - 0.004, HEAD_Z + 0.115), (0.036, 0.02, 0.046), WHITE, 20)
+    p = sphere(f'Pupil.{sd}', (sx * 0.065, FY - 0.020, HEAD_Z + 0.115), (0.016, 0.008, 0.022), mat('pupil', '#101014'), 12)
     return e, p
 eyes = []; pupils = []
 for sd, sx in (('L', 1), ('R', -1)):
     e, p = eye(sd, sx); eyes.append(e); pupils.append(p)
-brows = []
-for sd, sx in (('L', 1), ('R', -1)):
-    bpy.ops.mesh.primitive_cube_add(location=(sx * 0.068, FY - 0.002, HEAD_Z + 0.175), scale=(0.04, 0.008, 0.007))
-    b = bpy.context.active_object; b.name = f'Brow.{sd}'; b.data.materials.append(WHITE); bpy.ops.object.transform_apply(scale=True); brows.append(b)
-bpy.ops.mesh.primitive_torus_add(location=(0, FY - 0.002, HEAD_Z + 0.025), rotation=(math.pi / 2, 0, 0), major_radius=0.035, minor_radius=0.006, major_segments=32, minor_segments=8)
-mouth = bpy.context.active_object; mouth.name = 'Mouth'; mouth.data.materials.append(WHITE); mouth.scale = (1, 1, 0.45); bpy.ops.object.transform_apply(scale=True)
+brows = [bar(f'Brow.{sd}', (sx * 0.068, FY - 0.006, HEAD_Z + 0.178), (0.05, 0.012, 0.011), WHITE) for sd, sx in (('L', 1), ('R', -1))]
+mouth = bar('Mouth', (0, FY - 0.006, HEAD_Z + 0.025), (0.07, 0.012, 0.011), WHITE, 18)
 def join(objs, nm):
     for o in bpy.context.selected_objects: o.select_set(False)
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.join(); objs[0].name = nm; return objs[0]
 eyes_o = join(eyes + pupils, 'Eyes'); brows_o = join(brows, 'Brows')
-# ---- expression shape keys (vertex offsets in local space)
 def shape(obj, key, fn):
     if not obj.data.shape_keys: obj.shape_key_add(name='Basis')
     sk = obj.shape_key_add(name=key)
     for i, v in enumerate(obj.data.vertices): sk.data[i].co = fn(v.co.copy())
-EXPR = {  # (brow_raise, brow_tilt_inner(+ = worried, - = angry), eye_open, mouth_curve, mouth_open)
-    'happy': (0.004, 0.0, 0.85, 1.0, 0.0), 'sad': (0.0, 0.5, 0.8, -1.0, 0.0), 'angry': (-0.006, -0.9, 0.7, -0.6, 0.0),
-    'surprised': (0.02, 0.0, 1.3, 0.0, 1.0), 'fear': (0.018, 0.7, 1.35, -0.4, 0.7), 'confused': (0.01, 0.35, 1.0, -0.3, 0.0), 'blink': (0, 0, 0.06, 0, 0)}
-cx0 = HEAD_Z
+EXPR = {  # (brow_raise, brow_inner_tilt(+ worried / - angry), eye_open, mouth_curve(+ smile), mouth_open)
+    'happy': (0.004, 0.0, 0.85, 1.0, 0.0), 'sad': (0.0, 0.6, 0.8, -1.0, 0.0), 'angry': (-0.008, -1.0, 0.7, -0.7, 0.0),
+    'surprised': (0.022, 0.0, 1.3, 0.0, 1.0), 'fear': (0.018, 0.8, 1.35, -0.4, 0.7), 'confused': (0.010, 0.4, 1.0, -0.3, 0.0), 'blink': (0, 0, 0.06, 0, 0)}
+EZ = HEAD_Z + 0.115; MZ = HEAD_Z + 0.025
 for key, (br, tilt, eo, mc, mo) in EXPR.items():
-    shape(brows_o, key, lambda c, br=br, tilt=tilt: Vector((c.x, c.y, c.z + br + tilt * 0.03 * (1 - abs(c.x) / 0.1) * (1 if abs(c.x) < 0.1 else 0) * (-1 if False else 1))))
-    shape(eyes_o, key, lambda c, eo=eo: Vector((c.x, c.y, cx0 + 0.115 + (c.z - cx0 - 0.115) * eo)))
-    shape(mouth, key, lambda c, mc=mc, mo=mo: Vector((c.x, c.y, c.z + (abs(c.x) / 0.035) ** 2 * 0.012 * mc * -1 + (c.z - (cx0 + 0.025)) * mo * 1.2)))
+    shape(brows_o, key, lambda c, br=br, tilt=tilt: Vector((c.x, c.y, c.z + br + tilt * 0.03 * (((0.108 - abs(c.x)) / 0.08) - 0.5))))
+    shape(eyes_o, key, lambda c, eo=eo: Vector((c.x, c.y, EZ + (c.z - EZ) * eo)))
+    shape(mouth, key, lambda c, mc=mc, mo=mo: Vector((c.x, c.y, c.z + ((c.x / 0.035) ** 2 - 0.5) * 0.014 * mc + (0.018 * mo if c.z > MZ else -0.018 * mo))))
 # ---- armature
 bpy.ops.object.armature_add(enter_editmode=True, location=(0, 0, 0)); arm = bpy.context.active_object; arm.name = 'Rig'
 eb = arm.data.edit_bones; eb.remove(eb[0])

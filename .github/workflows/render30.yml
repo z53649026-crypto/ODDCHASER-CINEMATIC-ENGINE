@@ -46,11 +46,11 @@ jobs:
       - name: Join and verify
         run: |
           for i in $(seq 0 19); do for k in 0 1; do f=parts/part-$i/p$k.mp4; test -s $f || { echo "::error::missing $f"; exit 1; }; echo "file '$f'" >> list.txt; done; done
-          ffmpeg -y -f concat -safe 0 -i list.txt -c copy -movflags +faststart ODDCHASER_test30_v5_1080p60.mp4
-          N=$(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 ODDCHASER_test30_v5_1080p60.mp4)
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy -movflags +faststart ODDCHASER_test30_v6_1080p60.mp4
+          N=$(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 ODDCHASER_test30_v6_1080p60.mp4)
           echo "frames=$N"
           test "$N" = "1800" || { echo "::error::expected 1800 frames, got $N"; exit 1; }
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create test30-v5 ODDCHASER_test30_v5_1080p60.mp4 --title "30s test v5" --notes "1080p60 silent test, DOF+bloom, textured station"
+        run: gh release create test30-v6 ODDCHASER_test30_v6_1080p60.mp4 --title "30s test v6" --notes "1080p60 silent test, warm lit station, DOF+bloom"

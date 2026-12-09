@@ -53,9 +53,9 @@ const PlateMesh: React.FC<{ p: [number, number, number]; w: number; h: number; m
   </group>
 );
 const floorTex = (rx: number, ry: number) => tex('floor', 512, 512, (g) => {
-  g.fillStyle = '#6a6f7b'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 5200; i++) { const v = 60 + Math.floor(rnd() * 50); g.fillStyle = `rgba(${v},${v},${v + 6},0.5)`; g.fillRect(rnd() * 512, rnd() * 512, 2, 2); }
-  g.strokeStyle = '#2a2d33'; g.lineWidth = 4; const n = 4, sz = 128;
+  g.fillStyle = '#b3a590'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 5200; i++) { const v = 150 + Math.floor(rnd() * 55); g.fillStyle = `rgba(${v},${v - 6},${v - 22},0.5)`; g.fillRect(rnd() * 512, rnd() * 512, 2, 2); }
+  g.strokeStyle = '#5d5448'; g.lineWidth = 4; const n = 4, sz = 128;
   for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * sz, 0); g.lineTo(i * sz, 512); g.stroke(); g.beginPath(); g.moveTo(0, i * sz); g.lineTo(512, i * sz); g.stroke(); }
 }, rx, ry);
 const ceilTex = (rx: number, ry: number) => tex('ceil', 256, 256, (g) => {
@@ -84,7 +84,7 @@ const Subway: React.FC<SetProps> = ({ center, t }) => {
   return (
     <At p={[center[0], 0, 0]}>
       {/* platform slab (stone) + safety edge */}
-      <TexBox p={[0, -0.4, 5]} s={[W, 0.8, 16.4]} map={floorTex(W / 2.2, 7.5)} rough={0.3} emissive="#3c4150" ei={0.35} />
+      <TexBox p={[0, -0.4, 5]} s={[W, 0.8, 16.4]} map={floorTex(W / 2.2, 7.5)} rough={0.2} emissive="#7a6650" ei={0.55} />
       <Box p={[0, 0.006, -2.55]} s={[W, 0.02, 0.5]} c="#d9a81c" />
       {Array.from({ length: 30 }).map((_, i) => <Box key={i} p={[-29 + i * 2, 0.02, -2.25]} s={[1.2, 0.02, 0.07]} c="#b88f17" shadow={false} />)}
       {/* track pit */}
@@ -116,9 +116,10 @@ const Subway: React.FC<SetProps> = ({ center, t }) => {
         <group key={i} position={[-27 + i * 6, 4.95, 1.0]}>
           <Box p={[0, 0, 0]} s={[3.4, 0.1, 0.7]} c="#ffe9c2" glow shadow={false} />
           <Box p={[0, 0.04, 0]} s={[3.7, 0.06, 0.9]} c="#23252c" shadow={false} />
+          <mesh position={[0, -2.45, 0]}><cylinderGeometry args={[0.9, 2.1, 4.9, 24, 1, true]} /><meshBasicMaterial color="#ffd9a0" transparent opacity={0.03} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} /></mesh>
         </group>
       ))}
-      {[-21, -7, 7, 21].map((x) => <pointLight key={x} position={[x, 4.4, 1.2]} intensity={5} distance={13} decay={1.6} color="#ffd9a3" />)}
+      {[-21, -7, 7, 21].map((x) => <pointLight key={x} position={[x, 4.4, 1.2]} intensity={9} distance={15} decay={1.5} color="#ffd2a0" />)}
       <Box p={[0, 4.95, -6]} s={[W, 0.08, 0.4]} c="#fff1d0" glow />
       {/* tile-clad pillars with a dark base and a bright cap */}
       {[-21, -7, 7, 21].map((x) => (

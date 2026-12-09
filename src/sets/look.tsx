@@ -65,6 +65,13 @@ export const PALETTES: Record<string, Palette> = {
     hemiSky: '#4a5a8c', hemiGround: '#141a2c', hemi: 1.7, key: '#fff0d6', keyInt: 1.3, keyDir: [0.5, 0.7, 0.4],
     rim: '#f0b44c', rimAmbient: 0.6, windows: '#f0b44c', windowsLit: true,
   },
+  // Warm tungsten key + cool cyan rim (teal/orange). Bright enough that floors and tile read clearly.
+  station: {
+    skyTop: '#141a36', skyHorizon: '#2a2f52', skyBottom: '#2a2f52', fog: '#2a2430', fogNear: 28, fogFar: 95,
+    hemiSky: '#ffe9cf', hemiGround: '#9a7c62', hemi: 2.15, key: '#ffcf94', keyInt: 1.5, keyDir: [0.5, 0.7, 0.55],
+    fill: '#7fb0ff', fillInt: 0.55, rim: '#86d6ff', rimInt: 0.6, rimAmbient: 0.45, practical: '#ffb070', practicalInt: 1.2,
+    windows: '#ffd08a', windowsLit: true,
+  },
   // Additional reusable film-lighting moods. Set names are scene-neutral; choose by story mood.
   cityNight: {
     skyTop: '#070b1d', skyHorizon: '#182b49', skyBottom: '#182b49', fog: '#182438', fogNear: 12, fogFar: 100,

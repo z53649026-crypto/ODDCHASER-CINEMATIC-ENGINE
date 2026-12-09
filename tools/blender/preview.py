@@ -6,3 +6,4 @@ bpy.ops.object.light_add(type='SUN', location=(2, -3, 4)); bpy.context.active_ob
 bpy.ops.object.camera_add(location=(0, -4.5, 1.2), rotation=(1.5, 0, 0)); bpy.context.scene.camera = bpy.context.active_object
 s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 16; s.render.resolution_x = 960; s.render.resolution_y = 720
 s.render.filepath = os.path.join(out, 'bookshelf_preview.png'); bpy.ops.render.render(write_still=True)
+# preview: Cycles CPU (no GPU on CI)

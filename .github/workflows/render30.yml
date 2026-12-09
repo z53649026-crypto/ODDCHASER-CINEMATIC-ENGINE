@@ -1,0 +1,56 @@
+name: Render 30s test
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - name: Render 2 isolated single-thread processes (strict)
+        run: |
+          mkdir -p out
+          free -g | head -2
+          for k in 0 1; do
+            S=$(( ${{ matrix.part }}*90 + k*45 )); E=$((S+44))
+            ( npx remotion render Episode out/p$k.mp4 --props='{"slug":"test30"}' --muted --concurrency=1 --gl=swangle --crf=14 --log=error --frames=$S-$E 2> out/err$k.txt || { echo "::error::process $k frames $S-$E failed: $(tail -c 400 out/err$k.txt | tr '\n' ' ')"; touch out/FAIL; } ) &
+          done
+          wait
+          if [ -f out/FAIL ]; then exit 1; fi
+          for k in 0 1; do test -s out/p$k.mp4 || exit 1; done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/*.mp4
+          retention-days: 2
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - name: Join and verify
+        run: |
+          for i in $(seq 0 19); do for k in 0 1; do f=parts/part-$i/p$k.mp4; test -s $f || { echo "::error::missing $f"; exit 1; }; echo "file '$f'" >> list.txt; done; done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy -movflags +faststart ODDCHASER_test30_v5_1080p60.mp4
+          N=$(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 ODDCHASER_test30_v5_1080p60.mp4)
+          echo "frames=$N"
+          test "$N" = "1800" || { echo "::error::expected 1800 frames, got $N"; exit 1; }
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create test30-v5 ODDCHASER_test30_v5_1080p60.mp4 --title "30s test v5" --notes "1080p60 silent test, DOF+bloom, textured station"

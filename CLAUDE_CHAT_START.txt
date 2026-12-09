@@ -1,0 +1,12 @@
+This package is the reusable ODDCHASER cinematic 3D engine for normal Claude Chat (not Claude Code).
+
+First read `CLAUDE.md` and `CINEMATIC_ENGINE_GUIDE.md`. Do not assume any episode or source media is included in the engine.
+
+1. Run `npm run claude:doctor`.
+2. Run `npm run claude:prepare` if the runtime is not prepared.
+3. Run `npm run claude:smoke` and verify the short MP4.
+4. For a new video, use only the script, narrator audio and SRT supplied for that video. Create its own slug folder under `public/episodes/` and do not copy those episode assets into the reusable engine.
+5. Choose locations and lighting from the generic catalogue; use story-specific characters in that episode's `episode.cast`.
+6. Build a complete shot plan, run typecheck/self-tests/audit/review, fix visual issues, then export with `node tools/claude/render-episode.mjs <slug> --review-approved`.
+
+Final target: 1920×1080, 60 FPS, H.264 CRF 14. Never claim completion before the final MP4 passes duration, frame-count, audio and subtitle validation.

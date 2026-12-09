@@ -1,0 +1,72 @@
+{
+  "fps": 60,
+  "total": 30,
+  "shots": [
+    {
+      "start": 0,
+      "dur": 2.5,
+      "section": null
+    },
+    {
+      "start": 2.5,
+      "dur": 2.5,
+      "section": null
+    },
+    {
+      "start": 5,
+      "dur": 2,
+      "section": null
+    },
+    {
+      "start": 7,
+      "dur": 2,
+      "section": null
+    },
+    {
+      "start": 9,
+      "dur": 2,
+      "section": null
+    },
+    {
+      "start": 11,
+      "dur": 2,
+      "section": null
+    },
+    {
+      "start": 13,
+      "dur": 3,
+      "section": null
+    },
+    {
+      "start": 16,
+      "dur": 3,
+      "section": null
+    },
+    {
+      "start": 19,
+      "dur": 2.5,
+      "section": null
+    },
+    {
+      "start": 21.5,
+      "dur": 2.5,
+      "section": null
+    },
+    {
+      "start": 24,
+      "dur": 3,
+      "section": null
+    },
+    {
+      "start": 27,
+      "dur": 1.8,
+      "section": null
+    },
+    {
+      "start": 28.8,
+      "dur": 1.2,
+      "section": null
+    }
+  ],
+  "sections": []
+}

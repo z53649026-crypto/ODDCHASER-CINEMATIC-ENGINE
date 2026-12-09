@@ -1,0 +1,1732 @@
+{
+  "slug": "test30",
+  "title": "Test 30",
+  "voice": {
+    "id": "silent-test"
+  },
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "top": "jacket",
+      "topColor": "#1c1f2a",
+      "accent": "#4aa8ff",
+      "bottom": "pants",
+      "bottomColor": "#14151b",
+      "shoes": "#2a2a30",
+      "hair": "spiky"
+    },
+    "biz": {
+      "top": "coat",
+      "topColor": "#2f3340",
+      "accent": "#c9a14a",
+      "bottom": "pants",
+      "bottomColor": "#1b1c22",
+      "shoes": "#111",
+      "build": 1.08
+    },
+    "cleaner": {
+      "top": "jacket",
+      "topColor": "#e8a21a",
+      "accent": "#ffffff",
+      "bottom": "pants",
+      "bottomColor": "#33414f",
+      "shoes": "#222",
+      "hat": "cap",
+      "hatColor": "#e8a21a"
+    },
+    "woman": {
+      "top": "coat",
+      "topColor": "#8d9099",
+      "accent": "#d8d9dd",
+      "bottom": "skirt",
+      "bottomColor": "#3a3c44",
+      "shoes": "#222",
+      "hair": "bob"
+    },
+    "xa": {
+      "top": "hoodie",
+      "topColor": "#3d6fb6",
+      "accent": "#cfe0f5",
+      "bottom": "pants",
+      "bottomColor": "#2b2f3a",
+      "shoes": "#fff"
+    },
+    "xb": {
+      "top": "jacket",
+      "topColor": "#e2b23f",
+      "accent": "#fff3d6",
+      "bottom": "pants",
+      "bottomColor": "#3a3430",
+      "shoes": "#2b2622",
+      "hair": "bun"
+    },
+    "xc": {
+      "top": "tee",
+      "topColor": "#d77fc0",
+      "bottom": "pants",
+      "bottomColor": "#2c3e63",
+      "shoes": "#fff",
+      "hair": "ponytail"
+    }
+  },
+  "shots": [
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "biz",
+          "pos": [
+            -1.5,
+            0,
+            -1.5
+          ],
+          "rot": 25,
+          "pose": "confident",
+          "face": "smile"
+        },
+        {
+          "id": "cleaner",
+          "pos": [
+            3.2,
+            0,
+            -1.2
+          ],
+          "rot": -25,
+          "pose": "relaxed",
+          "face": "focused"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -22,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -22,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -20.6,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -19.2,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -17.8,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -16.4,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -15,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "pos": [
+          -3.8,
+          1.5,
+          3.8
+        ],
+        "look": [
+          -0.6,
+          1.35,
+          -2.8
+        ],
+        "to": {
+          "pos": [
+            -2.4,
+            1.55,
+            3.3
+          ],
+          "look": [
+            0.7,
+            1.35,
+            -3
+          ]
+        },
+        "fov": 46
+      },
+      "overlays": [
+        {
+          "type": "tag",
+          "actor": "biz",
+          "text": "189",
+          "at": 0.3
+        },
+        {
+          "type": "tag",
+          "actor": "cleaner",
+          "text": "76",
+          "at": 0.5,
+          "color": "#ffb347"
+        }
+      ],
+      "fx": {
+        "vignette": 0.3,
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c01",
+      "hold": 2.5
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "biz",
+          "pos": [
+            -1.5,
+            0,
+            -1.5
+          ],
+          "rot": 25,
+          "pose": "point",
+          "face": "grin",
+          "talk": [
+            [
+              0.2,
+              2.3
+            ]
+          ]
+        },
+        {
+          "id": "cleaner",
+          "pos": [
+            3.2,
+            0,
+            -1.2
+          ],
+          "rot": -25,
+          "pose": "relaxed",
+          "face": "focused"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -15,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -15,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -14,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -13,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -12,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -11,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -10,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "target": "biz",
+        "angle": 20,
+        "move": "pushIn"
+      },
+      "overlays": [
+        {
+          "type": "tag",
+          "actor": "biz",
+          "text": "189",
+          "at": 0
+        }
+      ],
+      "fx": {
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c02",
+      "hold": 2.5
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "cleaner",
+          "pos": [
+            4.3,
+            0,
+            -1.3
+          ],
+          "rot": -50,
+          "pose": "relaxed",
+          "face": "worried"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -10,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -10,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -9.375,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -8.75,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -8.125,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -7.5,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.5,
+          1.8,
+          3.8
+        ],
+        "look": [
+          8.6,
+          2.3,
+          -3.3
+        ],
+        "to": {
+          "pos": [
+            2.5,
+            2,
+            2.2
+          ],
+          "look": [
+            8.9,
+            2.4,
+            -3.3
+          ]
+        },
+        "fov": 34
+      },
+      "fx": {
+        "particles": "sparks",
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "overlays": [
+        {
+          "type": "flash",
+          "at": 0.9,
+          "color": "#ffd9a0"
+        }
+      ],
+      "id": "c03",
+      "hold": 2
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "cleaner",
+          "pos": [
+            3.8,
+            0,
+            -1
+          ],
+          "rot": -20,
+          "pose": "shocked",
+          "face": "worried"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -7.5,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -7.5,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -7.125,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -6.75,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -6.375,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -6,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "target": "cleaner",
+        "angle": 20,
+        "move": "pushIn"
+      },
+      "overlays": [
+        {
+          "type": "tag",
+          "actor": "cleaner",
+          "text": "76",
+          "at": 0,
+          "color": "#ffb347"
+        }
+      ],
+      "fx": {
+        "dof": 3.2,
+        "bloom": 0.4
+      },
+      "id": "c04",
+      "hold": 2
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "cleaner",
+          "pos": [
+            1,
+            0,
+            -0.2
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                1,
+                0,
+                -0.2
+              ],
+              "gait": "walk"
+            },
+            {
+              "t": 1.7,
+              "pos": [
+                3.6,
+                0,
+                -2
+              ],
+              "gait": "run"
+            }
+          ],
+          "rot": 60,
+          "face": "determined"
+        },
+        {
+          "id": "biz",
+          "pos": [
+            -1.5,
+            0,
+            -1.5
+          ],
+          "rot": 25,
+          "pose": "confident",
+          "face": "smirk"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -6,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -6,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -5.8,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -5.6,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -5.4,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -5.2,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "full",
+        "target": "cleaner",
+        "angle": 70,
+        "move": "track"
+      },
+      "fx": {
+        "vignette": 0.2,
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c05",
+      "hold": 2
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "cleaner",
+          "pos": [
+            3.6,
+            0,
+            -2
+          ],
+          "rot": -20,
+          "pose": "reach",
+          "face": "determined",
+          "poses": [
+            {
+              "t": 0.9,
+              "pose": "fight"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -5.2,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -5.2,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -5.125,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -5.05,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.975,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.9,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "target": "cleaner",
+        "angle": 20,
+        "move": "pushIn"
+      },
+      "fx": {
+        "shake": 0.4,
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c06",
+      "hold": 2
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "biz",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                0,
+                0,
+                -1.4
+              ],
+              "gait": "walk"
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -1.6,
+                0,
+                -0.6
+              ],
+              "gait": "walk"
+            }
+          ],
+          "rot": 160,
+          "face": "shocked",
+          "pose": "scared"
+        },
+        {
+          "id": "cleaner",
+          "pos": [
+            3.6,
+            0,
+            -2
+          ],
+          "rot": -20,
+          "pose": "fight",
+          "face": "determined"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.9,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.9,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.7,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.5,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.4,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.3,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -4.2,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 3,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "pos": [
+          -4.5,
+          1.5,
+          4.5
+        ],
+        "look": [
+          1,
+          1.1,
+          -2.5
+        ],
+        "to": {
+          "pos": [
+            -2.5,
+            1.3,
+            3.5
+          ],
+          "look": [
+            1.8,
+            1.2,
+            -2.5
+          ]
+        },
+        "fov": 46
+      },
+      "fx": {
+        "shake": 0.25,
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "overlays": [
+        {
+          "type": "flash",
+          "at": 0,
+          "color": "#ffffff"
+        }
+      ],
+      "id": "c07",
+      "hold": 3
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "leo",
+          "pos": [
+            0,
+            0,
+            1.6
+          ],
+          "rot": 160,
+          "pose": "shocked",
+          "face": "awe",
+          "look": "cleaner"
+        },
+        {
+          "id": "xa",
+          "pos": [
+            -3,
+            0,
+            -0.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -3,
+                0,
+                -0.6
+              ],
+              "gait": "walk"
+            },
+            {
+              "t": 3,
+              "pos": [
+                -2.4,
+                0,
+                1.2
+              ],
+              "gait": "walk"
+            }
+          ],
+          "rot": 20
+        },
+        {
+          "id": "xb",
+          "pos": [
+            2.2,
+            0,
+            2.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                2.2,
+                0,
+                2.6
+              ],
+              "gait": "walk"
+            },
+            {
+              "t": 3,
+              "pos": [
+                1.2,
+                0,
+                1.9
+              ],
+              "gait": "walk"
+            }
+          ],
+          "rot": -100
+        },
+        {
+          "id": "cleaner",
+          "pos": [
+            3.6,
+            0,
+            -1.6
+          ],
+          "rot": -40,
+          "pose": "relaxed",
+          "face": "worried"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "target": "leo",
+        "angle": 20,
+        "move": "orbitR"
+      },
+      "overlays": [
+        {
+          "type": "flash",
+          "at": 0,
+          "color": "#9ad7ff"
+        },
+        {
+          "type": "tag",
+          "actor": "xa",
+          "text": "104",
+          "at": 0.5
+        },
+        {
+          "type": "tag",
+          "actor": "xb",
+          "text": "132",
+          "at": 1.2
+        },
+        {
+          "type": "tag",
+          "actor": "cleaner",
+          "text": "76",
+          "at": 1.9,
+          "color": "#ffb347"
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 3,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "fx": {
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c08",
+      "hold": 3
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "leo",
+          "pos": [
+            0,
+            0,
+            2.6
+          ],
+          "rot": 180,
+          "pose": "thinking",
+          "face": "confused"
+        },
+        {
+          "id": "cleaner",
+          "pos": [
+            3.2,
+            0,
+            -1.2
+          ],
+          "rot": -40,
+          "pose": "relaxed",
+          "face": "worried"
+        },
+        {
+          "id": "biz",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "rot": 20,
+          "pose": "shocked",
+          "face": "shocked"
+        }
+      ],
+      "camera": {
+        "pos": [
+          1.6,
+          1.55,
+          5.4
+        ],
+        "look": [
+          1,
+          1.5,
+          -1.4
+        ],
+        "to": {
+          "pos": [
+            1.3,
+            1.5,
+            4.4
+          ],
+          "look": [
+            1,
+            1.5,
+            -1.4
+          ]
+        },
+        "fov": 40
+      },
+      "overlays": [
+        {
+          "type": "tag",
+          "actor": "cleaner",
+          "text": "76",
+          "at": 0.2,
+          "color": "#ffb347"
+        },
+        {
+          "type": "tag",
+          "actor": "biz",
+          "text": "189",
+          "at": 0.5
+        }
+      ],
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "fx": {
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "id": "c09",
+      "hold": 2.5
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "leo",
+          "pos": [
+            0,
+            0,
+            2.2
+          ],
+          "rot": 170,
+          "pose": "thinking",
+          "face": "confused",
+          "faces": [
+            {
+              "t": 1.2,
+              "face": "awe"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "target": "leo",
+        "angle": 15,
+        "move": "pushIn"
+      },
+      "fx": {
+        "vignette": 0.35,
+        "dof": 3,
+        "bloom": 0.5
+      },
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "c10",
+      "hold": 2.5
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "woman",
+          "pos": [
+            5.2,
+            0,
+            -0.2
+          ],
+          "rot": -80,
+          "pose": "stand",
+          "face": "neutral",
+          "path": [
+            {
+              "t": 1.8,
+              "pos": [
+                5.2,
+                0,
+                -0.2
+              ],
+              "rot": -80
+            },
+            {
+              "t": 2.9,
+              "pos": [
+                5.2,
+                0,
+                -0.2
+              ],
+              "rot": 150
+            }
+          ]
+        },
+        {
+          "id": "xa",
+          "pos": [
+            2.6,
+            0,
+            0.8
+          ],
+          "rot": -60
+        },
+        {
+          "id": "xc",
+          "pos": [
+            7.6,
+            0,
+            0.4
+          ],
+          "rot": -110
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "target": "woman",
+        "angle": 20,
+        "move": "orbitR"
+      },
+      "overlays": [
+        {
+          "type": "tag",
+          "actor": "xa",
+          "text": "103",
+          "at": 0.2
+        },
+        {
+          "type": "tag",
+          "actor": "xc",
+          "text": "141",
+          "at": 0.2
+        }
+      ],
+      "fx": {
+        "vignette": 0.4,
+        "dof": 3,
+        "bloom": 0.5
+      },
+      "props": [
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 2.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 3,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "c11",
+      "hold": 3
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "leo",
+          "pos": [
+            0,
+            0,
+            2.2
+          ],
+          "rot": 180,
+          "pose": "shocked",
+          "face": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "type": "screen",
+          "w": 7,
+          "h": 3.4,
+          "text": "MIRROR SYSTEM ONLINE",
+          "color": "#02060a",
+          "fg": "#7fe9ff",
+          "pos": [
+            0,
+            3.2,
+            -8.88
+          ]
+        },
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.8,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "pos": [
+          1,
+          1.75,
+          5.4
+        ],
+        "look": [
+          0,
+          2.3,
+          -8
+        ],
+        "to": {
+          "pos": [
+            0.35,
+            1.7,
+            3.8
+          ],
+          "look": [
+            0,
+            2.5,
+            -8
+          ]
+        },
+        "fov": 50
+      },
+      "fx": {
+        "vignette": 0.5,
+        "dof": 2,
+        "bloom": 0.4
+      },
+      "overlays": [
+        {
+          "type": "flash",
+          "at": 0.1,
+          "color": "#ffffff"
+        }
+      ],
+      "id": "c12",
+      "hold": 1.8
+    },
+    {
+      "set": "subway",
+      "time": "interiorNight",
+      "actors": [
+        {
+          "id": "leo",
+          "pos": [
+            0,
+            0,
+            2.2
+          ],
+          "rot": 180,
+          "pose": "shocked",
+          "face": {
+            "eyes": 1.45,
+            "pupils": true,
+            "brow": 0.75
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "screen",
+          "w": 7,
+          "h": 3.4,
+          "text": "MIRROR SYSTEM ONLINE",
+          "color": "#02060a",
+          "fg": "#7fe9ff",
+          "pos": [
+            0,
+            3.2,
+            -8.88
+          ]
+        },
+        {
+          "type": "train",
+          "w": 16,
+          "h": 3.3,
+          "d": 2.8,
+          "color": "#b9c1cc",
+          "pos": [
+            -4.1,
+            -1.1,
+            -5.6
+          ],
+          "path": [
+            {
+              "t": 0,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 0.5,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            },
+            {
+              "t": 1.2,
+              "pos": [
+                -4.1,
+                -1.1,
+                -5.6
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "target": "leo",
+        "angle": 12,
+        "move": "crashIn",
+        "amount": 0.5
+      },
+      "fx": {
+        "vignette": 0.6,
+        "dof": 3.2,
+        "bloom": 0.4
+      },
+      "overlays": [
+        {
+          "type": "flash",
+          "at": 0,
+          "color": "#ffffff"
+        }
+      ],
+      "id": "c13",
+      "hold": 1.2
+    }
+  ]
+}

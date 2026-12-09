@@ -1,0 +1,16 @@
+{
+  "profile": "claude-chat-linux-cpu",
+  "browserExecutable": "/opt/google/chrome/chrome",
+  "browserSource": "system",
+  "chromeMode": "chrome-for-testing",
+  "gl": "swangle",
+  "concurrency": 1,
+  "pythonExecutable": "/usr/bin/python3",
+  "preparedAt": "2026-12-09T07:11:45.544Z",
+  "quality": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "crf": 14
+  }
+}

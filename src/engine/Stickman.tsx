@@ -109,7 +109,7 @@ function drawFace(ctx: CanvasRenderingContext2D, f: FullFace, mouthOpen: number,
     ctx.shadowBlur = 0.02 * S;
   }
   // feature scale around the face centre (thumbnails exaggerate)
-  const fs = f.size ?? 1;
+  const fs = (f.size ?? 1) * 1.28; // STYLE_BIBLE: readable facial features
   if (fs !== 1) {
     ctx.translate(0.5, 0.55);
     ctx.scale(fs, fs);

@@ -1,0 +1,224 @@
+{
+ "slug": "accept",
+ "title": "ODDCHASER Acceptance Test (multi-environment)",
+ "voice": {
+  "id": "silent-visual-test",
+  "model": "none"
+ },
+ "shots": [
+  {
+   "id": "office-wide",
+   "set": "managerOffice",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "dad",
+     "pos": "desk+2.0,0,1.8",
+     "pose": "confident",
+     "face": "smile",
+     "look": "hero"
+    },
+    {
+     "id": "hero",
+     "pos": "visitor+-1.0,0,1.6",
+     "pose": "stand",
+     "face": "worried",
+     "look": "dad"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "target": [
+     "dad",
+     "hero"
+    ],
+    "angle": 14,
+    "move": "pushIn",
+    "amount": 0.2
+   }
+  },
+  {
+   "id": "office-close",
+   "set": "managerOffice",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "dad",
+     "pos": "desk+2.0,0,1.8",
+     "pose": "thinking",
+     "face": "suspicious",
+     "look": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "target": "dad",
+    "focus": "head",
+    "angle": 0,
+    "move": "static"
+   }
+  },
+  {
+   "id": "kitchen-wide",
+   "set": "home",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "mom",
+     "pos": "stove+0.2,0,1.0",
+     "pose": "stand",
+     "face": "happy",
+     "look": "sister"
+    },
+    {
+     "id": "sister",
+     "pos": "table+0.4,0,0.9",
+     "pose": "stand",
+     "face": "smile",
+     "look": "mom"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "target": [
+     "mom",
+     "sister"
+    ],
+    "angle": 12,
+    "move": "truckR",
+    "amount": 0.3
+   }
+  },
+  {
+   "id": "kitchen-medium",
+   "set": "home",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "mom",
+     "pos": "stove+0.2,0,1.0",
+     "pose": "stand",
+     "face": "grin",
+     "look": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "target": "mom",
+    "angle": 10,
+    "move": "pushIn",
+    "amount": 0.15
+   }
+  },
+  {
+   "id": "class-wide",
+   "set": "classroom",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "teacher",
+     "pos": "teacher+0,0,0",
+     "pose": "point",
+     "face": "smile",
+     "look": "hero"
+    },
+    {
+     "id": "hero",
+     "pos": "seat1+0,0,0.2",
+     "pose": "stand",
+     "face": "confused",
+     "look": "teacher"
+    },
+    {
+     "id": "bestie",
+     "pos": "seat2+0,0,0.2",
+     "pose": "stand",
+     "face": "happy",
+     "look": "hero"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "target": [
+     "teacher",
+     "hero",
+     "bestie"
+    ],
+    "angle": 18,
+    "move": "pullOut",
+    "amount": 0.2
+   }
+  },
+  {
+   "id": "class-close",
+   "set": "classroom",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "hero",
+     "pos": "seat1+0,0,0.2",
+     "pose": "stand",
+     "face": "shocked",
+     "look": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "target": "hero",
+    "focus": "head",
+    "angle": 8,
+    "move": "pushIn",
+    "amount": 0.15
+   }
+  },
+  {
+   "id": "exterior-wide",
+   "set": "suburb",
+   "hold": 4,
+   "actors": [
+    {
+     "id": "hero",
+     "path": [
+      {
+       "t": 0,
+       "pos": "sidewalk+-2,0,0"
+      },
+      {
+       "t": 3.6,
+       "pos": "sidewalk+1,0,0",
+       "gait": "walk"
+      }
+     ],
+     "face": "happy",
+     "pos": "sidewalk+-2,0,0"
+    },
+    {
+     "id": "bestie",
+     "path": [
+      {
+       "t": 0,
+       "pos": "sidewalk+-3.2,0,0"
+      },
+      {
+       "t": 3.6,
+       "pos": "sidewalk+-0.2,0,0",
+       "gait": "walk"
+      }
+     ],
+     "face": "smile",
+     "pos": "sidewalk+-3.2,0,0"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "target": [
+     "hero",
+     "bestie"
+    ],
+    "angle": 12,
+    "move": "track",
+    "amount": 0.3
+   }
+  }
+ ]
+}

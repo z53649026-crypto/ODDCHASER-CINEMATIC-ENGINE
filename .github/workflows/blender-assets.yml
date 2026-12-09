@@ -1,0 +1,23 @@
+name: Blender assets
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/blender/**']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update -y; sudo apt-get install -y libegl1 libgl1 || true; sudo snap install blender --classic
+          blender --version
+      - name: Build assets headless
+        run: |
+          mkdir -p assets/props
+          for s in tools/blender/make_*.py; do blender -b -P "$s" -- assets/props; done
+          ls -la assets/props
+      - name: Render previews
+        run: blender -b -P tools/blender/preview.py -- assets/props
+      - uses: actions/upload-artifact@v4
+        with: { name: blender-assets, path: assets/props }

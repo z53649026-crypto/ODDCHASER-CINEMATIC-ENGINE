@@ -1,0 +1,42 @@
+{
+  "fps": 60,
+  "total": 28,
+  "shots": [
+    {
+      "start": 0,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 4,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 8,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 12,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 16,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 20,
+      "dur": 4,
+      "section": null
+    },
+    {
+      "start": 24,
+      "dur": 4,
+      "section": null
+    }
+  ],
+  "sections": []
+}

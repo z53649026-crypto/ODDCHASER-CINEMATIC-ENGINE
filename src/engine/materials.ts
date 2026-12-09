@@ -92,12 +92,12 @@ export function toon(color: string, opts: RimOpts = {}): THREE.MeshToonMaterial 
 
 /** The character "skin": matte black with a crisp cream crescent on the lit edge. */
 export function inkMaterial(): THREE.MeshToonMaterial {
-  return toon('#020203', { rim: 1.0, width: 0.6, soft: 0.025, levels: [255, 255] });
+  return toon('#020203', { rim: 0.3, width: 0.66, soft: 0.05, levels: [255, 255] });
 }
 
 /** Cloth: two-band cel shading, cream edge highlight. */
 export function clothMaterial(color: string): THREE.MeshToonMaterial {
-  return toon(color, { rim: 0.62, width: 0.68, soft: 0.05, levels: [90, 255] });
+  return toon(color, { rim: 0.16, width: 0.72, soft: 0.08, levels: [100, 255] });
 }
 
 /** Environment surfaces: three soft bands, a faint edge highlight. */

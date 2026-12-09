@@ -1,0 +1,43 @@
+name: Render acceptance test
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - name: Silent mix + render 168 frames (single thread; concurrency>1 corrupts frames on swangle)
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t 28 public/episodes/accept/mix.wav
+          S=$(( ${{ matrix.part }}*168 )); E=$((S+167))
+          npx remotion render Episode p.mp4 --props='{"slug":"accept"}' --muted --concurrency=1 --gl=swangle --crf=16 --log=error --frames=$S-$E
+          test -s p.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: part-${{ matrix.part }}, path: p.mp4, retention-days: 2 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - name: Join, verify, QA
+        run: |
+          for i in $(seq 0 9); do echo "file 'parts/part-$i/p.mp4'" >> list.txt; done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy accept_1080p60.mp4
+          N=$(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 accept_1080p60.mp4)
+          echo "frames=$N"; test "$N" = "1680"
+          ffmpeg -v info -i accept_1080p60.mp4 -vf blackdetect=d=0.05:pix_th=0.08 -an -f null - 2>&1 | grep -c black_start || true
+          ffmpeg -v error -y -i accept_1080p60.mp4 -vf "select='not(mod(n,60))',scale=480:-1,tile=7x4" -frames:v 1 -fps_mode vfr contact.jpg
+      - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: gh release create accept-${{ github.run_number }} accept_1080p60.mp4 contact.jpg --repo ${{ github.repository }} --title "Acceptance render" --notes "1080p60 silent, accept episode"

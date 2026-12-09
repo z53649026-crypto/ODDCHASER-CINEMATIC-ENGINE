@@ -109,6 +109,13 @@ export const PALETTES: Record<string, Palette> = {
     fill: '#b4e0e4', fillInt: 0.35, rim: '#9bd8dc', rimInt: 0.2, rimAmbient: 0.55, practical: '#d5fff1', practicalInt: 0.25,
     windows: '#b6dfe8', windowsLit: false,
   },
+  // STYLE_BIBLE: bright warm interior (cream walls, wood floors) - default for offices/schools/homes.
+  officeWarm: {
+    skyTop: '#8fc0e6', skyHorizon: '#e9dcc6', skyBottom: '#e9dcc6', fog: '#e9dcc6', fogNear: 40, fogFar: 120,
+    hemiSky: '#fff4e2', hemiGround: '#a58468', hemi: 2.25, key: '#ffe9c8', keyInt: 1.35, keyDir: [-0.45, 0.72, 0.5],
+    fill: '#ffd9b0', fillInt: 0.35, rim: '#ffe2b8', rimInt: 0.12, rimAmbient: 0.1, practical: '#ffc982', practicalInt: 0.6,
+    windows: '#cfe6f2', windowsLit: false,
+  },
   warmInterior: {
     skyTop: '#493a38', skyHorizon: '#9a7660', skyBottom: '#9a7660', fog: '#675044', fogNear: 18, fogFar: 75,
     hemiSky: '#f2c89f', hemiGround: '#4a3026', hemi: 1.55, key: '#ffd09a', keyInt: 1.35, keyDir: [-0.5, 0.72, 0.42],

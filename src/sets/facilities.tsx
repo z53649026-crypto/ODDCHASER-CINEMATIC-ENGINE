@@ -35,6 +35,53 @@ const Office: React.FC<SetProps> = ({ center, t }) => (
   </At>
 );
 
+/** Warm executive office: cream walls, wood floor, rug, large desk with drawers, bookshelves, framed art, window. */
+const ManagerOffice: React.FC<SetProps> = () => (
+  <At p={[0, 0, 0]}>
+    <Shell center={[0, 0, 0]} floor="#9b6b45" wall="#efe2c8" ceiling="#f6efe1" />
+    <Box p={[0, 0.65, -6.1]} s={[13.4, 1.1, 0.06]} c="#7a5236" />
+    <Box p={[0, 1.22, -6.07]} s={[13.4, 0.05, 0.1]} c="#a9764b" />
+    <Window p={[-3.2, 2.1, -6.17]} w={3.2} h={1.8} glass="#9cc9e6" frame="#f3ead8" lit={false} />
+    <Window p={[3.2, 2.1, -6.17]} w={3.2} h={1.8} glass="#9cc9e6" frame="#f3ead8" lit={false} />
+    <Box p={[0, 0.02, 1.2]} s={[6.2, 0.03, 4.4]} c="#7f2f2c" />
+    <Box p={[0, 0.045, 1.2]} s={[5.7, 0.03, 3.9]} c="#a14a3d" shadow={false} />
+    {/* executive desk: top, side pedestals with drawers and handles, modesty panel */}
+    <At p={[0, 0, -1.6]}>
+      <Box p={[0, 0.78, 0]} s={[3.0, 0.07, 1.3]} c="#5b3a26" />
+      <Box p={[0, 0.74, -0.3]} s={[2.6, 0.7, 0.05]} c="#4a2f1f" />
+      {[-1.2, 1.2].map((x) => (
+        <At key={x} p={[x, 0, 0]}>
+          <Box p={[0, 0.37, 0]} s={[0.6, 0.74, 1.15]} c="#6b4630" />
+          {[0.2, 0.42, 0.64].map((y) => <Box key={y} p={[0, y, 0.585]} s={[0.5, 0.18, 0.02]} c="#7a5238" />)}
+          {[0.2, 0.42, 0.64].map((y) => <Box key={'h' + y} p={[0, y, 0.61]} s={[0.16, 0.025, 0.02]} c="#d9b868" shadow={false} />)}
+        </At>
+      ))}
+      <Box p={[-0.9, 0.84, 0.05]} s={[0.5, 0.05, 0.35]} c="#e9e2d0" />
+      <Box p={[0.8, 0.84, 0.1]} s={[0.32, 0.05, 0.42]} c="#d1c29a" />
+      <Box p={[0.8, 0.89, 0.1]} s={[0.3, 0.05, 0.4]} c="#7aa0b8" />
+      <Box p={[0, 1.18, -0.38]} s={[0.78, 0.46, 0.04]} c="#1f2a35" />
+      <Box p={[0, 1.18, -0.355]} s={[0.7, 0.38, 0.01]} c="#5fa8c4" glow shadow={false} />
+      <Box p={[0, 0.9, -0.38]} s={[0.1, 0.22, 0.06]} c="#2b2d36" />
+      <Ball p={[1.15, 0.88, -0.2]} s={0.07} c="#d9b868" shadow={false} />
+    </At>
+    <Chair p={[0, 0, -2.75]} r={Math.PI} c="#3a2a22" />
+    <Chair p={[-0.9, 0, -0.1]} c="#5d6f4e" />
+    <Chair p={[0.9, 0, -0.1]} c="#5d6f4e" />
+    <Shelf p={[-5.4, 0, -5.4]} c="#6b4630" seed={21} />
+    <Shelf p={[-3.9, 0, -5.4]} c="#6b4630" seed={22} />
+    <Shelf p={[5.4, 0, -5.4]} c="#6b4630" seed={23} />
+    <Sign p={[0, 3.0, -6.04]} w={2.2} h={0.4} text="DIRECTOR" bg="#3a2a22" fg="#f1d99a" glow={false} />
+    <Box p={[-6.68, 1.7, 1.5]} s={[0.05, 0.8, 0.6]} c="#2f4f6e" />
+    <Box p={[-6.64, 1.7, 1.5]} s={[0.03, 0.66, 0.46]} c="#e8c27a" shadow={false} />
+    <Box p={[-6.68, 1.7, 3.2]} s={[0.05, 0.6, 0.9]} c="#355a4a" />
+    <Box p={[-6.64, 1.7, 3.2]} s={[0.03, 0.46, 0.76]} c="#cfd8c0" shadow={false} />
+    <Table p={[4.4, 0, 2.4]} w={1.0} d={1.0} h={0.55} c="#7a5236" round />
+    <Plant p={[5.7, 0, 4.6]} s={1.3} />
+    <Plant p={[-5.7, 0, 4.4]} s={1.0} />
+    <Door p={[5.8, 0, 3.0]} r={-Math.PI / 2} c="#6b4630" frame="#f3ead8" />
+  </At>
+);
+
 const Laboratory: React.FC<SetProps> = ({ center, t }) => (
   <At p={center}>
     <Shell center={[0, 0, 0]} floor="#343d4b" wall="#879eaa" ceiling="#b6c5ca" />
@@ -120,7 +167,8 @@ const Warehouse: React.FC<SetProps> = ({ center, variant }) => (
 );
 
 export const FACILITY_SETS: Record<string, SetDef> = {
-  office: { component: Office, palette: 'interior', marks: { center: [0, 0, 0], deskLeft: [-4.4, 0, -1.1], desk: [0, 0, 0.1], deskRight: [4.4, 0, 0.1], meeting: [0, 0, 3.35], screen: [0, 0, -5.8], entry: [0, 0, 5] }, shadowCenter: [0, 1, 0], shadowBox: 12, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Reusable modern open-plan office: workstations, meeting table, large display wall, windows and plants. Marks: center, deskLeft, desk, deskRight, meeting, screen, entry.' },
+  managerOffice: { component: ManagerOffice, palette: 'officeWarm', marks: { center: [0, 0, 0], desk: [0, 0, -2.8], visitor: [0, 0, 0.6], door: [5.0, 0, 3.0], shelf: [-4.6, 0, -4.4], rug: [0, 0, 1.2] }, shadowCenter: [0, 1, 0], shadowBox: 12, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Warm executive office: wood floor, rug, big desk with drawers, bookshelves, framed art, two windows. Marks: desk (behind desk), visitor, door, shelf, rug.' },
+  office: { component: Office, palette: 'officeWarm', marks: { center: [0, 0, 0], deskLeft: [-4.4, 0, -1.1], desk: [0, 0, 0.1], deskRight: [4.4, 0, 0.1], meeting: [0, 0, 3.35], screen: [0, 0, -5.8], entry: [0, 0, 5] }, shadowCenter: [0, 1, 0], shadowBox: 12, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Reusable modern open-plan office: workstations, meeting table, large display wall, windows and plants. Marks: center, deskLeft, desk, deskRight, meeting, screen, entry.' },
   laboratory: { component: Laboratory, palette: 'laboratory', marks: { center: [0, 0, 0], bench: [0, 0, 0.4], console: [-4.8, 0, -1.7], consoleRight: [4.8, 0, -1.7], entrance: [0, 0, 5], observation: [0, 0, -5.5] }, shadowCenter: [0, 1, 0], shadowBox: 12, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Reusable research laboratory: cold glass panels, central experiment island, illuminated equipment and side consoles. Marks: center, bench, console, consoleRight, entrance, observation.' },
   hospital: { component: Hospital, palette: 'hospital', marks: { center: [0, 0, 0], patient: [-1.4, 0, -0.8], bed: [-1.4, 0, -0.8], monitor: [1.05, 0, -0.8], doctor: [2.6, 0, 0], chair: [3.25, 0, 1.7], door: [-5.8, 0, 3.9], window: [0, 0, -6] }, shadowCenter: [0, 1, 0], shadowBox: 10, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Reusable hospital patient room: adjustable bed, bedside monitor, visitor chair, windows and clinical lighting. Marks: center, patient, bed, monitor, doctor, chair, door, window.' },
   cafe: { component: Cafe, palette: 'warmInterior', marks: { center: [0, 0, 0], counter: [0, 0, -4.8], tableLeft: [-3.8, 0, 0.8], table: [0, 0, 0.8], tableRight: [3.8, 0, 0.8], entry: [0, 0, 5] }, shadowCenter: [0, 1, 0], shadowBox: 12, interior: true, room: { min: [-6.7, 0, -6.1], max: [6.7, 3.5, 40] }, description: 'Reusable neighbourhood cafe: service counter, menu board, round tables, chairs, plants and warm window light. Marks: center, counter, tableLeft, table, tableRight, entry.' },

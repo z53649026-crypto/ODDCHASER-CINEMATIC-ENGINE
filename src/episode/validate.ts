@@ -16,7 +16,7 @@ const PROPS = ['table', 'roundTable', 'chair', 'bed', 'desk', 'deskLamp', 'door'
   // Hand-held prop registry in src/sets/props.tsx; these can also be placed in a scene.
   'pill', 'tray', 'stopwatch', 'pen', 'flower', 'bag', 'umbrella', 'coin', 'paper', 'letter', 'key', 'controller', 'dumbbell', 'torch', 'flashlight'];
 const SHOTS = ['establishing', 'wide', 'full', 'medium', 'close', 'xclose', 'insert'];
-const MOVES = ['static', 'drift', 'pushIn', 'pullOut', 'orbitL', 'orbitR', 'craneUp', 'craneDown', 'truckL', 'truckR', 'track', 'crashIn', 'shake', 'handheld'];
+const MOVES = ['static', 'drift', 'pushIn', 'pullOut', 'orbitL', 'orbitR', 'arcL', 'arcR', 'craneUp', 'craneDown', 'truckL', 'truckR', 'track', 'crashIn', 'shake', 'handheld'];
 const OVERLAYS = ['label', 'title', 'stopwatch', 'stat', 'bubble', 'thought', 'caption', 'flash', 'counter', 'news', 'hudList', 'tag'];
 const CUE = /^@[a-z0-9']+(?:#\d+)?(?:[+-]\d+(?:\.\d+)?)?$/i;
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && v.every(x => typeof x === 'number' && Number.isFinite(x));

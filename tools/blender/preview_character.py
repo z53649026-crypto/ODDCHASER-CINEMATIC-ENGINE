@@ -1,0 +1,13 @@
+import bpy, sys, os, glob
+out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'
+for glb in sorted(glob.glob(os.path.join(out, 'character_*.glb'))):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    bpy.ops.object.light_add(type='SUN', location=(2, -4, 5)); bpy.context.active_object.data.energy = 3.5
+    bpy.ops.object.light_add(type='AREA', location=(-3, -3, 2)); bpy.context.active_object.data.energy = 200
+    w = bpy.data.worlds.new('w'); w.color = (0.88, 0.82, 0.7); bpy.context.scene.world = w
+    bpy.ops.object.camera_add(location=(0, -4.2, 1.0), rotation=(1.5708, 0, 0)); bpy.context.scene.camera = bpy.context.active_object
+    bpy.context.active_object.data.lens = 50
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 24
+    s.render.resolution_x = 540; s.render.resolution_y = 900
+    s.render.filepath = glb.replace('.glb', '_preview.png'); bpy.ops.render.render(write_still=True)

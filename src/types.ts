@@ -101,7 +101,7 @@ export type CameraSpec = {
   dist?: number; // override distance
   fov?: number;
   over?: string; // over-the-shoulder of this actor
-  move?: 'static' | 'drift' | 'pushIn' | 'pullOut' | 'orbitL' | 'orbitR' | 'craneUp' | 'craneDown' |
+  move?: 'static' | 'drift' | 'pushIn' | 'pullOut' | 'orbitL' | 'orbitR' | 'arcL' | 'arcR' | 'craneUp' | 'craneDown' |
     'truckL' | 'truckR' | 'track' | 'crashIn' | 'shake' | 'handheld';
   amount?: number; // move strength multiplier
   pos?: Vec3; // explicit camera

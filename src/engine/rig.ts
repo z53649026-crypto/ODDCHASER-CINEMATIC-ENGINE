@@ -274,25 +274,44 @@ export function gaitPose(g: Gait, phase: number): FullPose {
 export const GAIT_SPEED: Record<Gait, number> = { walk: 1.35, jog: 2.6, run: 4.2, sprint: 9, dash: 9, sneak: 0.7, float: 1.2, glide: 4, carried: 4 };
 export const GAIT_STRIDE: Record<Gait, number> = { walk: 1.3, jog: 1.9, run: 2.6, sprint: 3.6, dash: 3.4, sneak: 0.8, float: 4, glide: 6, carried: 1 };
 
-/** Small always-on life: breathing and weight shift. */
+/** Smooth deterministic "organic" signal in [-1,1]: sum of incommensurate sines (no unseeded randomness). */
+const org = (t: number, seed: number, f = 1) => (S(t * 0.71 * f + seed * 1.7) * 0.5 + S(t * 1.13 * f + seed * 2.9) * 0.3 + S(t * 0.37 * f + seed * 4.1) * 0.2);
+/** 0..1 gate that opens for ~1.5 s every ~5 s: used for glances and fidgets so they feel intentional, not constant. */
+const gate = (t: number, seed: number, period: number, phase = 0) => {
+  const x = ((t + seed * 3.7 + phase) % period) / period;
+  return x < 0.3 ? S((x / 0.3) * Math.PI) : 0;
+};
+
+/**
+ * Always-on life: breathing, weight shift, slow torso twist, shoulder/arm sway, head glances and
+ * small hand fidgets. Everything is a pure function of (t, seed) so renders stay deterministic and
+ * motion stays continuous across shot cuts.
+ */
 export function idleOffset(p: FullPose, t: number, seed: number, amount = 1): FullPose {
   const b = S(t * 1.9 + seed) * amount, w = S(t * 0.55 + seed * 3) * amount;
+  const sway = org(t, seed, 0.6) * amount;
+  const glance = gate(t, seed, 5.3) * org(t + 1.3, seed + 5) * amount; // occasional look-around
+  const fidgetR = gate(t, seed + 2, 7.1, 1.1) * amount, fidgetL = gate(t, seed + 6, 8.9, 3.2) * amount;
   return {
     ...p,
-    spine: [p.spine[0] + b * 1.2, p.spine[1] + w * 1.2, p.spine[2]],
-    head: [p.head[0] - b * 1.4, p.head[1] + S(t * 0.37 + seed) * 2.5 * amount, p.head[2] + w * 1.5],
-    armL: [p.armL[0] + b * 1.5, p.armL[1] + b * 1.2, p.armL[2], p.armL[3] + b * 2],
-    armR: [p.armR[0] - b * 1.5, p.armR[1] + b * 1.2, p.armR[2], p.armR[3] + b * 2],
+    spine: [p.spine[0] + b * 1.4, p.spine[1] + w * 1.6 + sway * 1.2, p.spine[2] + sway * 2.2],
+    head: [p.head[0] - b * 1.4 + org(t, seed + 8) * 1.8 * amount, p.head[1] + S(t * 0.37 + seed) * 2.5 * amount + glance * 14, p.head[2] + w * 1.5 + sway * 1.5],
+    armL: [p.armL[0] + b * 1.5 + sway * 2 + fidgetL * 7, p.armL[1] + b * 1.2 + fidgetL * 3, p.armL[2], p.armL[3] + b * 2 + fidgetL * 14],
+    armR: [p.armR[0] - b * 1.5 - sway * 2 + fidgetR * 7, p.armR[1] + b * 1.2 + fidgetR * 3, p.armR[2], p.armR[3] + b * 2 + fidgetR * 14],
   };
 }
 
-/** Talking: head nods and small hand gestures. */
+/** Talking: speech-rhythm head beats, alternating two-hand gestures with emphasis bursts. */
 export function talkOffset(p: FullPose, t: number, seed: number): FullPose {
   const n = S(t * 7 + seed) * 0.5 + S(t * 3.1 + seed * 2) * 0.5;
+  const beat = Math.max(0, S(t * 2.2 + seed)), beat2 = Math.max(0, S(t * 1.7 + seed * 2 + 1.6));
+  const emph = gate(t, seed, 3.4) ; // a bigger emphasis stroke every few seconds
   return {
     ...p,
-    head: [p.head[0] + n * 4, p.head[1] + S(t * 1.7 + seed) * 5, p.head[2] + S(t * 2.3) * 2],
-    armR: [p.armR[0] + Math.max(0, S(t * 2.2 + seed)) * 18, p.armR[1] + 4, p.armR[2], p.armR[3] + Math.max(0, S(t * 2.2 + seed)) * 30],
+    spine: [p.spine[0] + emph * 2.5, p.spine[1], p.spine[2] + S(t * 0.9 + seed) * 2],
+    head: [p.head[0] + n * 4 + emph * 5, p.head[1] + S(t * 1.7 + seed) * 6, p.head[2] + S(t * 2.3) * 2.5],
+    armR: [p.armR[0] + beat * 20 + emph * 18, p.armR[1] + 4, p.armR[2], p.armR[3] + beat * 32 + emph * 22],
+    armL: [p.armL[0] + beat2 * 14 + emph * 12, p.armL[1] - 2, p.armL[2], p.armL[3] + beat2 * 24 + emph * 16],
   };
 }
 

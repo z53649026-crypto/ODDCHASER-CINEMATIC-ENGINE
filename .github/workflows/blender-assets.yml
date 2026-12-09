@@ -15,9 +15,17 @@ jobs:
       - name: Build assets headless
         run: |
           mkdir -p assets/props
-          for s in tools/blender/make_*.py; do blender -b -P "$s" -- assets/props; done
+          blender -b -P tools/blender/make_bookshelf.py -- assets/props
+          mkdir -p assets/characters
+          for h in afro curly bun short long spiky; do blender -b -P tools/blender/make_character.py -- assets/characters $h; done
           ls -la assets/props
       - name: Render previews
-        run: blender -b -P tools/blender/preview.py -- assets/props
+        run: |
+          blender -b -P tools/blender/preview.py -- assets/props
+          blender -b -P tools/blender/preview_character.py -- assets/characters
       - uses: actions/upload-artifact@v4
-        with: { name: blender-assets, path: assets/props }
+        with:
+          name: blender-assets
+          path: |
+            assets/props
+            assets/characters

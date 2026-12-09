@@ -90,7 +90,9 @@ export function solveCamera(
   const look = focus.clone();
 
   switch (s.move || 'drift') {
-    case 'drift': yaw += 5 * ke * amt; dist *= 1 - 0.05 * ke * amt; break;
+    case 'drift': yaw += 9 * ke * amt; dist *= 1 - 0.08 * ke * amt; el += 2.5 * ke * amt; break;
+    case 'arcL': yaw -= 20 * ke * amt; dist *= 1 - 0.1 * ke * amt; el += 2 * ke * amt; break;
+    case 'arcR': yaw += 20 * ke * amt; dist *= 1 - 0.1 * ke * amt; el += 2 * ke * amt; break;
     case 'pushIn': dist *= 1 - 0.22 * ke * amt; break;
     case 'pullOut': dist *= 0.82 + 0.25 * ke * amt; break;
     case 'orbitL': yaw -= 28 * ke * amt; break;
@@ -131,6 +133,6 @@ function finish(c: CamState, s: CameraSpec, t: number, amt: number): CamState {
   // Explicit static coverage must stay locked. A tiny sub-centimetre drift is reserved for
   // deliberately moving/tracking coverage; it is never applied to a static camera.
   if (s.move === 'static') return c;
-  const b = s.move === 'track' ? 0.0015 : 0.004;
+  const b = s.move === 'track' ? 0.004 : 0.012; // always-alive float; only explicit 'static' stays locked
   return { ...c, pos: c.pos.clone().add(new THREE.Vector3(noise1(t * 0.7, 1) * b, noise1(t * 0.6, 2) * b, 0)) };
 }

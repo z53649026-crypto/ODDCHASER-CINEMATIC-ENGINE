@@ -22,7 +22,10 @@ jobs:
           npx remotion render Episode p.mp4 --props='{"slug":"accept"}' --muted --concurrency=1 --gl=swangle --crf=16 --log=error --frames=$S-$E
           test -s p.mp4
       - uses: actions/upload-artifact@v4
-        with: { name: part-${{ matrix.part }}, path: p.mp4, retention-days: 2 }
+        with:
+          name: part-${{ matrix.part }}
+          path: p.mp4
+          retention-days: 2
   join:
     needs: render
     runs-on: ubuntu-latest

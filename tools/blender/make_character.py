@@ -86,6 +86,7 @@ def hair_parts():
             a = -0.9 + i * 0.3; h.append(capsule(f'Tuft{i}', (a * 0.1, 0.02, cz + 0.13), (a * 0.14, 0.0, cz + 0.27 - abs(a) * 0.04), 0.03, HAIRM))
     return h
 hair_meshes = hair_parts()
+for _o in hair_meshes: _o.location.y += 0.04  # keep the hair off the face plane so eyes/brows read
 # ---- face: eyes, brows, mouth as their own meshes so shape keys drive expressions
 FY = -0.160  # head front surface is y = -0.165; features sit just proud of it
 def bar(nm, loc, size, m, cuts=14):

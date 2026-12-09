@@ -1,6 +1,8 @@
 name: Render acceptance test
 on:
   workflow_dispatch:
+  push:
+    paths: ['public/episodes/accept/**']
 jobs:
   render:
     runs-on: ubuntu-latest

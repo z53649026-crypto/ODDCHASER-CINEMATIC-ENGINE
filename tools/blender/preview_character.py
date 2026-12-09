@@ -11,3 +11,4 @@ for glb in sorted(glob.glob(os.path.join(out, 'character_*.glb'))):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 24
     s.render.resolution_x = 540; s.render.resolution_y = 900
     s.render.filepath = glb.replace('.glb', '_preview.png'); bpy.ops.render.render(write_still=True)
+# rev

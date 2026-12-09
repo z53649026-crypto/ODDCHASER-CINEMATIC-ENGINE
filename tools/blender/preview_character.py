@@ -1,8 +1,13 @@
 import bpy, sys, os, glob
 out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'
-for glb in sorted(glob.glob(os.path.join(out, 'character_*.glb'))):
+EXP = ['surprised', 'happy', 'angry', 'fear', 'confused', 'sad']
+for idx, glb in enumerate(sorted(glob.glob(os.path.join(out, 'character_*.glb')))):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=glb)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.data.shape_keys:
+            for kb in o.data.shape_keys.key_blocks:
+                kb.value = 0.9 if kb.name == EXP[idx % len(EXP)] else 0.0
     bpy.ops.object.light_add(type='SUN', location=(2, -4, 5)); bpy.context.active_object.data.energy = 3.5
     bpy.ops.object.light_add(type='AREA', location=(-3, -3, 2)); bpy.context.active_object.data.energy = 200
     w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.86, 0.78, 0.62, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.9; bpy.context.scene.world = w

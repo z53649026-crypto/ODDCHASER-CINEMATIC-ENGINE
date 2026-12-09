@@ -113,7 +113,8 @@ def join(objs, nm):
 eyes_o = join(eyes + pupils, 'Eyes'); brows_o = join(brows, 'Brows')
 def shape(obj, key, fn):
     if not obj.data.shape_keys: obj.shape_key_add(name='Basis')
-    sk = obj.shape_key_add(name=key)
+    sk = obj.shape_key_add(name=key, from_mix=False)
+    sk.value = 0.0; sk.slider_min = 0.0; sk.slider_max = 1.0
     for i, v in enumerate(obj.data.vertices): sk.data[i].co = fn(v.co.copy())
 EXPR = {  # (brow_raise, brow_inner_tilt(+ worried / - angry), eye_open, mouth_curve(+ smile), mouth_open)
     'happy': (0.004, 0.0, 0.85, 1.0, 0.0), 'sad': (0.0, 0.6, 0.8, -1.0, 0.0), 'angry': (-0.008, -1.0, 0.7, -0.7, 0.0),
